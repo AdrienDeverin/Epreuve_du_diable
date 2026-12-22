@@ -3,6 +3,7 @@ import { appVersion } from './core/report';
 import { newSeed } from './core/rng';
 import { DIFFICULTIES, type Difficulty, type GameSettings, type Mode } from './core/types';
 import { GAMES, type GameEntry } from './games/registry';
+import { InstallCard } from './ui/InstallCard';
 
 type Screen =
   | { name: 'home' }
@@ -74,6 +75,7 @@ export default function App() {
       <div>
         <div className="brand">ÉPREU<span>V</span>ES</div>
         <p className="subtitle">Jeux de stratégie et de logique, en solo ou à deux.</p>
+        <InstallCard />
         {GAMES.map((g) => (
           <button key={g.id} className="card game-card" onClick={() => setScreen({ name: 'setup', game: g })}>
             <div className="origin">{g.origin}</div>
