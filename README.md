@@ -31,15 +31,19 @@ Pour tester sur le téléphone sans déployer : PC et téléphone sur le même W
 
 ## Déploiement
 
-Chaque push sur la branche principale lance la CI GitLab (`.gitlab-ci.yml`) : tests, construction, puis publication sur GitLab Pages.
-L'adresse est indiquée dans GitLab, menu **Deploy > Pages**.
+Le dépôt est sur GitHub. Chaque push sur `main` lance GitHub Actions (`.github/workflows/deploy.yml`) : tests, construction, puis publication sur GitHub Pages.
+
+Réglage à faire une seule fois : **Settings > Pages > Build and deployment > Source : GitHub Actions**.
+L'adresse de l'appli est ensuite `https://adriendeverin.github.io/Epreuve_du_diable/` (aussi affichée dans l'onglet **Actions**, sur le job `deploy`).
+
+Les fichiers `.gitlab-ci.yml`, `.gitlab/` et `lier-gitlab.ps1` ne servent que si le projet passe un jour sur GitLab.
 
 Sur Android : ouvrir l'adresse dans Chrome, menu ⋮, **Installer l'application**. Les mises à jour arrivent à la réouverture de l'appli (parfois il faut la fermer et la rouvrir une fois).
 
 ## Donner un retour
 
 1. En fin de partie, toucher **Copier le rapport**.
-2. Dans GitLab, créer une issue avec le modèle **Retour** et coller le rapport.
+2. Sur GitHub, onglet **Issues > New issue**, choisir le modèle **Retour** et coller le rapport.
 
 Le rapport contient le numéro de partie (seed) et la liste des coups : on peut rejouer exactement la même partie en saisissant ce numéro avant de jouer.
 
