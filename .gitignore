@@ -8,4 +8,6 @@ public/
 
 # Fichiers de travail des vidéos
 tools/video/clips/
+
+tools/video/voix/
 __pycache__/

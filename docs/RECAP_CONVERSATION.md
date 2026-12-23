@@ -61,7 +61,7 @@ Règles adaptées pour mobile (ex. Pelouse sur 14×14 à 2 joueurs, Enchère de 
 - Installation sur le téléphone : le navigateur utilisé est Opera (option dans ⋮ > Ajouter… > Écran d'accueil). Sur Xiaomi, il peut falloir autoriser les raccourcis sur l'écran d'accueil pour le navigateur. Chrome propose « Installer l'application ».
 - Pelouse : seuls les bonus « échange » et « pierre » existent (le bonus « vol » de l'émission n'est pas repris).
 - Les vidéos des règles ne sont pas mises en cache hors ligne (le service worker les laisse au navigateur, à cause des requêtes par morceaux).
-- La voix off est synthétique (MBROLA) : les voix neuronales n'étaient pas téléchargeables dans l'environnement de Claude.
+- La voix off est une voix neuronale de femme (Supertonic 3), choisie à la place de la voix MBROLA du début, trop synthétique.
 - Certaines règles sont des adaptations non vérifiées sur les épisodes (marquées « à caler » dans l'étude : Gradation, Hit Stay, Équation Haut-Bas).
   Leurs vidéos montrent ces règles : si une règle change, refaire la vidéo (voir `tools/video/LISEZMOI.md`).
 
