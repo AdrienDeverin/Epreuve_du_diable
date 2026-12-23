@@ -21,6 +21,9 @@ export type GameInfo = {
   name: string;
   origin: string;
   pitch: string;
-  modes: { id: Mode; label: string }[];
+  /** ai : ce mode se joue contre l'ordinateur (on propose alors la difficulté) */
+  modes: { id: Mode; label: string; ai?: boolean }[];
   rules: string[];
+  /** Courte vidéo explicative (voix off + musique), dans static/videos/ */
+  video?: string;
 };

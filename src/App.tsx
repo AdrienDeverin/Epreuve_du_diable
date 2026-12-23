@@ -4,6 +4,7 @@ import { newSeed } from './core/rng';
 import { DIFFICULTIES, type Difficulty, type GameSettings, type Mode } from './core/types';
 import { GAMES, type GameEntry } from './games/registry';
 import { InstallCard } from './ui/InstallCard';
+import { RulesOverlay, RulesPanel } from './ui/RulesPanel';
 
 type Screen =
   | { name: 'home' }
@@ -23,13 +24,32 @@ function Setup({ game, onPlay }: { game: GameEntry; onPlay: (s: GameSettings) =>
   const [mode, setMode] = useState<Mode>(prefs?.mode && game.modes.some((m) => m.id === prefs.mode) ? prefs.mode : game.modes[0].id);
   const [difficulty, setDifficulty] = useState<Difficulty>(prefs?.difficulty ?? 'normal');
   const [seed, setSeed] = useState('');
-  const needsDifficulty = mode === 'ia';
+  const [tab, setTab] = useState<'partie' | 'regles'>('partie');
+  const needsDifficulty = game.modes.find((m) => m.id === mode)?.ai ?? mode === 'ia';
+
+  const tabs = (
+    <div className="tabs">
+      <button className={tab === 'partie' ? 'on' : ''} onClick={() => setTab('partie')}>Partie</button>
+      <button className={tab === 'regles' ? 'on' : ''} onClick={() => setTab('regles')}>▶ Règles</button>
+    </div>
+  );
+
+  if (tab === 'regles') {
+    return (
+      <div>
+        {tabs}
+        <RulesPanel game={game} autoPlay />
+        <button className="btn primary block" style={{ marginTop: 14 }} onClick={() => setTab('partie')}>J'ai compris, je joue</button>
+      </div>
+    );
+  }
 
   return (
     <div>
+      {tabs}
       <div className="card">
         <div className="muted small">{game.origin}</div>
-        <ul className="rules">{game.rules.map((r) => <li key={r}>{r}</li>)}</ul>
+        <p className="muted small" style={{ margin: '4px 0 0' }}>{game.pitch} Les règles en vidéo sont dans l'onglet « Règles ».</p>
       </div>
       {game.modes.length > 1 && (
         <>
@@ -69,6 +89,7 @@ function Setup({ game, onPlay }: { game: GameEntry; onPlay: (s: GameSettings) =>
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
+  const [rulesOpen, setRulesOpen] = useState(false);
 
   if (screen.name === 'home') {
     return (
@@ -96,6 +117,7 @@ export default function App() {
       <div className="topbar">
         <button className="icon-btn" onClick={back} aria-label="Retour">←</button>
         <h1>{game.name}</h1>
+        {screen.name === 'play' && <button className="icon-btn" onClick={() => setRulesOpen(true)} aria-label="Règles">?</button>}
         {screen.name === 'play' && <button className="icon-btn" onClick={() => setScreen({ name: 'home' })} aria-label="Accueil">⌂</button>}
       </div>
       {screen.name === 'setup' ? (
@@ -107,6 +129,7 @@ export default function App() {
           onRestart={() => setScreen({ name: 'play', game, settings: { ...screen.settings, seed: newSeed() } })}
         />
       )}
+      {rulesOpen && screen.name === 'play' && <RulesOverlay game={game} onClose={() => setRulesOpen(false)} />}
     </div>
   );
 }

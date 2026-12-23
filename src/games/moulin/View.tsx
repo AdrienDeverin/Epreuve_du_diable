@@ -99,7 +99,7 @@ export function MoulinView({ settings, onRestart }: Props) {
       <div className={`banner ${result ? (result.winner === 1 || (!vsAi && result.winner) ? 'win' : result.winner ? 'lose' : '') : ''}`}>{status}</div>
 
       <div className="board">
-        <svg viewBox="-0.6 -0.6 7.2 7.2">
+        <svg className="lines" viewBox="-0.6 -0.6 7.2 7.2">
           <rect x={0} y={0} width={6} height={6} />
           <rect x={1} y={1} width={4} height={4} />
           <rect x={2} y={2} width={2} height={2} />

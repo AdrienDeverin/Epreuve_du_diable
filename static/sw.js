@@ -1,7 +1,7 @@
 // Service worker minimal : l'appli fonctionne hors ligne après la première visite.
 // - Pages : réseau d'abord (pour recevoir les mises à jour), cache si hors ligne.
 // - Autres fichiers : cache d'abord, puis mise à jour en arrière-plan.
-const CACHE = 'epreuves-v1';
+const CACHE = 'epreuves-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest'])));
@@ -18,6 +18,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // Vidéos : laissées au navigateur (lecture par morceaux, non mise en cache)
+  if (req.headers.has('range') || new URL(req.url).pathname.includes('/videos/')) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(

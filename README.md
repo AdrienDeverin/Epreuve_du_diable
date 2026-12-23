@@ -5,7 +5,7 @@ Les jeux sont inspirés de ceux d'une émission de jeux de réflexion ; le nom, 
 
 C'est une application web installable (PWA) : elle s'installe sur Android depuis Chrome et fonctionne hors ligne.
 
-## Jeux disponibles (lot 1)
+## Jeux disponibles (12)
 
 | Jeu | Modes | IA |
 | --- | --- | --- |
@@ -13,6 +13,14 @@ C'est une application web installable (PWA) : elle s'installe sur Android depuis
 | Hexagone | Contre l'IA, entraînement | Solveur ralenti, avec un taux d'erreur |
 | Moulin | Contre l'IA, duo même téléphone | Minimax alpha-bêta (profondeur 1 à 4) |
 | Plus petit nombre unique | Contre 4 bots | Bots à profils (prudent, agressif, imprévisible, calculateur) |
+| Bagh-Chal | Chèvres ou tigres contre l'IA, duo | Minimax (profondeur 1 à 4) |
+| Hit, Stay | Contre 2 bots, duo + 1 bot | Calcul du risque de dépasser la limite |
+| Enchère de temps | Contre 2 bots, duo + 1 bot (deux zones à presser) | Répartition de la réserve, sacrifices |
+| Gomoku à l'aveugle | Contre l'IA, duo | Heuristique d'alignement avec une mémoire qui s'efface |
+| Wall Go | Contre l'IA, duo | Minimax + territoire atteint en premier |
+| Pelouse | Contre l'IA, duo | Évalue tous les placements (carré, remplissage, gêne) |
+| Équation Haut-Bas | Contre 2 bots, duo + 1 bot | Teste toutes les équations, mise selon la distance à 1 ou 20 |
+| Gradation | Contre l'IA, duo (passe le téléphone) | Probabilités d'après la teinte du cube adverse |
 
 Chaque IA a 3 niveaux : Facile, Normal, Diable.
 
@@ -72,8 +80,10 @@ Règle d'or : `rules.ts` ne dépend jamais de l'interface. Les règles se testen
 2. L'ajouter dans `src/games/registry.ts`.
 3. `npm test` puis `npm run build` avant de pousser.
 
-## Prochains lots prévus
+## Suite possible
 
-- Lot 2 : Bagh-Chal, Hit Stay, Enchère de temps, Gomoku à l'aveugle, Mot caché.
-- Lot 3 : Wall Go, Pelouse, Équation Haut-Bas, Gradation, puzzles bonus, mode campagne « 7 jours ».
-- Lot 4 : duo en ligne et classements.
+- Puzzles solo (balance, carré magique 7×7, tour du cavalier) et mode campagne « 7 jours » (pièces, prison).
+- Vidéos des règles pour les 8 derniers jeux (scripts dans `tools/video/`).
+- Duo en ligne et classements.
+
+Les jeux qui reposent sur la langue (coréenne dans l'émission), comme « Mot caché », sont volontairement écartés.
