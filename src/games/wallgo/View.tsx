@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { resultFromWinner } from '../../core/result';
 import { createRng } from '../../core/rng';
 import type { GameSettings } from '../../core/types';
 import { GameFooter } from '../../ui/GameFooter';
@@ -122,7 +123,7 @@ export function WallGoView({ settings, onRestart }: Props) {
         </div>
       )}
       <p className="muted small">Fin de partie quand chaque zone fermée ne contient les pions que d'un seul joueur. Les zones gagnées se colorent.</p>
-      <GameFooter game="wallgo" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="wallgo" settings={settings} log={log} onRestart={onRestart} result={result && resultFromWinner(result.winner)} />
     </div>
   );
 }

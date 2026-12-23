@@ -149,7 +149,7 @@ export function EnchereView({ settings, onRestart }: Props) {
         const meWin = duo || r[0].human;
         return <div className={`banner ${meWin ? 'win' : 'lose'}`}>{duo ? `${r[0].name} gagne avec ${r[0].tokens} jetons.` : r[0].human ? `Victoire avec ${r[0].tokens} jetons !` : `Défaite : ${r[0].name} gagne avec ${r[0].tokens} jetons.`}</div>;
       })()}
-      <GameFooter game="enchere" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="enchere" settings={settings} log={log} onRestart={onRestart} result={over ? (ranking(state)[0].human ? 'victoire' : 'defaite') : null} />
     </div>
   );
 }

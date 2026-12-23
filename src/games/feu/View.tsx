@@ -132,7 +132,7 @@ export function FeuView({ settings, onRestart }: Props) {
           </div>
         </div>
       )}
-      <GameFooter game="feu" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="feu" settings={settings} log={log} onRestart={onRestart} result={iWon ? 'victoire' : aiWon ? 'defaite' : null} />
     </div>
   );
 }

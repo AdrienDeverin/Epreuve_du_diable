@@ -8,6 +8,9 @@ export const DIFFICULTIES: { id: Difficulty; label: string }[] = [
 
 export type Mode = 'solo' | 'ia' | 'duo';
 
+/** Issue d'une partie pour le joueur. */
+export type GameResult = 'victoire' | 'egalite' | 'defaite';
+
 /** Réglages choisis avant une partie. */
 export type GameSettings = {
   seed: number;

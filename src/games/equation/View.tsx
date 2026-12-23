@@ -3,6 +3,7 @@ import { createRng } from '../../core/rng';
 import type { GameSettings } from '../../core/types';
 import { GameFooter } from '../../ui/GameFooter';
 import { useLog } from '../../ui/useLog';
+import { resultFromScores } from '../../core/result';
 import { botBet, botDeclare } from './ai';
 import { bet, declare, initialState, MAX_BET, parse, ranking, ROUNDS, startRound, type Declare, type Op, type Player, type State } from './rules';
 
@@ -155,7 +156,7 @@ export function EquationView({ settings, onRestart }: Props) {
         const top = ranking(state)[0];
         return <div className={`banner ${duo || top.human ? 'win' : 'lose'}`}>{duo ? `${top.name} gagne avec ${top.chips} jetons.` : top.human ? `Victoire avec ${top.chips} jetons !` : `Défaite : ${top.name} finit avec ${top.chips} jetons.`}</div>;
       })()}
-      <GameFooter game="equation" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="equation" settings={settings} log={log} onRestart={onRestart} result={state.phase === 'fin' ? resultFromScores(state.players[0].chips, state.players.slice(1).map((p) => p.chips)) : null} />
     </div>
   );
 }

@@ -55,6 +55,29 @@ Règles adaptées pour mobile (ex. Pelouse sur 14×14 à 2 joueurs, Enchère de 
 
 45 tests passent ; build OK ; chaque jeu essayé au format téléphone.
 
+## Campagne « 7 jours »
+
+Code dans `src/campagne/` : `rules.ts` (règles pures), `storage.ts` (sauvegarde), `View.tsx` (écran).
+
+Ce qui était décidé (étude de départ) : chaque jour, un jeu principal contre des bots ; on gagne ou perd des pièces ; le dernier part en prison pour un duel de survie.
+
+Ce qui a été **supposé** pour la première version, à ajuster si besoin (constantes en tête de `rules.ts`) :
+
+- 8 candidats (le joueur et 7 rivaux), un éliminé par jour, finale à deux le jour 7.
+- 5 pièces au départ ; épreuve gagnée +3, égalité +1, perdue −1 ; jamais moins de 0.
+- Le dernier affronte l'avant-dernier en prison. Le perdant est éliminé, le survivant gagne 2 pièces.
+- À égalité de pièces, le joueur passe devant ses rivaux. Un duel nul profite au plus riche ; à pièces égales, on le rejoue.
+- Jours 1 à 6 : Hit Stay, Enchère de temps, Équation Haut-Bas, Plus petit nombre unique, Wall Go, Pelouse (ordre tiré au sort).
+  Prison : Gomoku, Gradation, Bagh-Chal (côté chèvres). Finale : Feu tricolore, Hexagone ou Moulin.
+- Au Plus petit nombre unique, ne pas être éliminé compte comme une victoire (comme dans le jeu seul).
+- Les résultats des rivaux sont tirés au sort selon une force cachée et la difficulté ; leurs parties ne sont pas jouées.
+- Une seule difficulté pour toute la campagne.
+
+Sauvegarde : dans le stockage local de l'appareil, après chaque partie. Une partie quittée avant la fin recommence de zéro avec un autre numéro (l'état interne des jeux n'est pas sauvegardé).
+
+Puzzles bonus : la place est prévue (un par jour, facultatif, +1 pièce) mais rien ne s'affiche tant que `PUZZLE_GAMES` est vide.
+Pour en brancher un : ajouter son identifiant à cette liste, lui donner un mode `solo` et passer `result` à `GameFooter`.
+
 ## Points connus
 
 - Installation sur le téléphone : le navigateur utilisé est Opera (option dans ⋮ > Ajouter… > Écran d'accueil). Sur Xiaomi, il peut falloir autoriser les raccourcis sur l'écran d'accueil pour le navigateur. Chrome propose « Installer l'application ».
@@ -71,7 +94,7 @@ Règles adaptées pour mobile (ex. Pelouse sur 14×14 à 2 joueurs, Enchère de 
 
 ## Suite prévue
 
-1. Puzzles solo (balance, carré magique 7×7, tour du cavalier) et mode campagne « 7 jours » (pièces, prison).
+1. Puzzles solo (balance, carré magique 7×7, tour du cavalier), à brancher ensuite dans la campagne.
 2. Vidéos des règles pour les 8 nouveaux jeux (seuls les 4 premiers en ont ; les autres affichent le texte).
 3. Duo en ligne et classements.
 

@@ -122,7 +122,7 @@ export function GradationView({ settings, onRestart }: Props) {
         </div>
       )}
       <p className="muted small">Le plus grand cube gagne la manche, sauf le 1 qui bat le 7. Celui qui répond voit la teinte du cube posé.</p>
-      <GameFooter game="gradation" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="gradation" settings={settings} log={log} onRestart={onRestart} result={mOver ? (state.games[0] >= 2 ? 'victoire' : 'defaite') : null} />
     </div>
   );
 }
