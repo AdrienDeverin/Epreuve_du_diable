@@ -77,6 +77,7 @@ export const GAMES: GameEntry[] = [
 
   {
     id: 'baghchal',
+    video: './videos/regles-baghchal.mp4',
     name: 'Bagh-Chal',
     origin: 'Saison 2 · finale',
     pitch: '4 tigres contre 20 chèvres : encercle ou dévore.',
@@ -90,6 +91,7 @@ export const GAMES: GameEntry[] = [
   },
   {
     id: 'hitstay',
+    video: './videos/regles-hitstay.mp4',
     name: 'Hit, Stay',
     origin: 'Saison 3 · demi-finale',
     pitch: 'Approche la limite du dé sans la dépasser.',
@@ -103,6 +105,7 @@ export const GAMES: GameEntry[] = [
   },
   {
     id: 'enchere',
+    video: './videos/regles-enchere.mp4',
     name: 'Enchère de temps',
     origin: 'Saison 2 · prison',
     pitch: 'Tiens le bouton plus longtemps que les autres… mais pas trop.',
@@ -116,6 +119,7 @@ export const GAMES: GameEntry[] = [
   },
   {
     id: 'gomoku',
+    video: './videos/regles-gomoku.mp4',
     name: "Gomoku à l'aveugle",
     origin: 'Saison 1 · épreuve de prison',
     pitch: 'Aligne 5 pierres… dont tu dois te souvenir.',
@@ -129,6 +133,7 @@ export const GAMES: GameEntry[] = [
   },
   {
     id: 'wallgo',
+    video: './videos/regles-wallgo.mp4',
     name: 'Wall Go',
     origin: 'Saisons 2 et 3',
     pitch: 'Déplace, pose un mur, enferme le plus grand territoire.',
@@ -142,6 +147,7 @@ export const GAMES: GameEntry[] = [
   },
   {
     id: 'pelouse',
+    video: './videos/regles-pelouse.mp4',
     name: 'Pelouse',
     origin: 'Saison 1',
     pitch: 'Étends ton gazon pièce par pièce et forme le plus grand carré.',
@@ -155,6 +161,7 @@ export const GAMES: GameEntry[] = [
   },
   {
     id: 'equation',
+    video: './videos/regles-equation.mp4',
     name: 'Équation Haut-Bas',
     origin: 'Saison 1 · élimination',
     pitch: 'Avec tes cartes, vise 20, vise 1… ou les deux.',
@@ -168,6 +175,7 @@ export const GAMES: GameEntry[] = [
   },
   {
     id: 'gradation',
+    video: './videos/regles-gradation.mp4',
     name: 'Gradation',
     origin: 'Saison 3 · demi-finale',
     pitch: 'Duel de cubes : la teinte trahit la valeur.',

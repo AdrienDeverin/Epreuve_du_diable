@@ -45,23 +45,25 @@ Aussi en place :
 - Hasard reproductible : chaque partie a un numéro (seed) ; le saisir avant de jouer rejoue la même partie.
 - Bouton « Copier le rapport » en fin de partie (version, seed, mode, coups joués) à coller dans une issue GitHub (modèle « Retour »).
 - Carte « Installer l'appli » sur l'accueil (bouton d'installation Chrome, sinon marche à suivre).
-- Onglets « Partie » / « Règles » à l'ouverture de chaque jeu ; l'onglet Règles montre une vidéo de ~18 s (voix off synthétique + musique) puis le texte.
+- Onglets « Partie » / « Règles » à l'ouverture de chaque jeu ; l'onglet Règles montre une vidéo de 17 à 26 s (voix off synthétique + musique) puis le texte.
   Bouton « ? » pendant la partie pour revoir les règles. Vidéos dans `static/videos/`, scripts de fabrication dans `tools/video/`.
 - Une vidéo globale des règles des 4 jeux (1 min 19 s, sans son) a aussi été faite, hors du dépôt.
 
 **Lots 2 et 3 : 8 jeux de plus** (même structure) : Bagh-Chal, Hit Stay, Enchère de temps, Gomoku à l'aveugle,
 Wall Go, Pelouse, Équation Haut-Bas, Gradation. Modes et IA détaillés dans le README.
+Chaque jeu a aussi sa vidéo de règles.
 Règles adaptées pour mobile (ex. Pelouse sur 14×14 à 2 joueurs, Enchère de temps avec 3 min et 9 manches, Hit Stay limite = 15 + d8).
 
-45 tests passent ; build OK ; chaque jeu essayé au format téléphone.
+46 tests passent ; build OK ; chaque jeu essayé au format téléphone.
 
 ## Points connus
 
 - Installation sur le téléphone : le navigateur utilisé est Opera (option dans ⋮ > Ajouter… > Écran d'accueil). Sur Xiaomi, il peut falloir autoriser les raccourcis sur l'écran d'accueil pour le navigateur. Chrome propose « Installer l'application ».
 - Pelouse : seuls les bonus « échange » et « pierre » existent (le bonus « vol » de l'émission n'est pas repris).
 - Les vidéos des règles ne sont pas mises en cache hors ligne (le service worker les laisse au navigateur, à cause des requêtes par morceaux).
-- La voix off est synthétique (MBROLA) : les voix neuronales n'étaient pas téléchargeables dans l'environnement de Claude.
+- La voix off est une voix neuronale de femme (Supertonic 3), choisie à la place de la voix MBROLA du début, trop synthétique.
 - Certaines règles sont des adaptations non vérifiées sur les épisodes (marquées « à caler » dans l'étude : Gradation, Hit Stay, Équation Haut-Bas).
+  Leurs vidéos montrent ces règles : si une règle change, refaire la vidéo (voir `tools/video/LISEZMOI.md`).
 
 ## Idées préparées mais non appliquées
 
@@ -72,8 +74,7 @@ Règles adaptées pour mobile (ex. Pelouse sur 14×14 à 2 joueurs, Enchère de 
 ## Suite prévue
 
 1. Puzzles solo (balance, carré magique 7×7, tour du cavalier) et mode campagne « 7 jours » (pièces, prison).
-2. Vidéos des règles pour les 8 nouveaux jeux (seuls les 4 premiers en ont ; les autres affichent le texte).
-3. Duo en ligne et classements.
+2. Duo en ligne et classements.
 
 Décision : écarter tout jeu fondé sur la langue (coréenne dans l'émission). « Mot caché » a été abandonné pour cette raison.
 

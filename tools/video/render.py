@@ -215,7 +215,7 @@ def moulin(c,t,D):
         c.move_to(X(10),Y(10)); c.line_to(X(11),Y(11)); c.stroke(); c.set_dash([])
     # réserve de pions
     caption(c,t,[(0,'9 pions chacun, posés à tour de rôle.'),(7.0,'3 pions alignés : un moulin !'),
-                  (9.3,'Tu retires alors un pion adverse.'),(12.6,'Ensuite, on déplace ses pions vers un point voisin libre.'),
+                  (9.3,'Tu retires alors un pion adverse.'),(12.2,'Ensuite, on déplace ses pions vers un point voisin libre.'),
                   (15.8,"Plus que 2 pions ou plus aucun coup : c'est perdu.")],a)
     dots(c,2,alpha=a)
 
@@ -265,7 +265,7 @@ def unique(c,t,D):
                   (11.6,'Le 2 gagne la manche ! Après 16 manches, le moins de victoires est éliminé.')],a)
     dots(c,3,alpha=a)
 
-SCENES=[('intro',intro,4.5),('feu',feu,18.5),('hexa',hexa,17.5),('moulin',moulin,19.5),('unique',unique,17.0),('outro',outro,5.0)]
+SCENES=[('intro',intro,4.5),('feu',feu,18.5),('hexa',hexa,18.2),('moulin',moulin,19.5),('unique',unique,17.0),('outro',outro,5.0)]
 
 def render_scene(name,fn,D,out):
     tmp=out.replace('.mp4','.tmp.mp4')
