@@ -94,7 +94,7 @@ Pour en brancher un : ajouter son identifiant à cette liste, lui donner un mode
 
 ## Suite prévue
 
-1. Puzzles solo (balance, carré magique 7×7, tour du cavalier), à brancher ensuite dans la campagne.
+1. Puzzles solo (balance, carré magique 7×7, tour du cavalier) et mode campagne « 7 jours » (pièces, prison).
 2. Vidéos des règles pour les 8 nouveaux jeux (seuls les 4 premiers en ont ; les autres affichent le texte).
 3. Duo en ligne et classements.
 

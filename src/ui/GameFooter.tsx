@@ -8,8 +8,8 @@ type Props = {
   settings: GameSettings;
   log: unknown[];
   onRestart: () => void;
-  /** Issue de la partie pour le joueur, null tant qu'elle n'est pas finie */
-  result: GameResult | null;
+  /** Issue de la partie pour le joueur, null tant qu'elle n'est pas finie. Obligatoire pour un jeu de la campagne. */
+  result?: GameResult | null;
 };
 
 /** Bas d'écran commun : rejouer, et copier un rapport à coller dans une issue GitLab. */
