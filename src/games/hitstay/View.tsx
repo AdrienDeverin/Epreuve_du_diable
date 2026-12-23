@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
+import { chipsFinale } from '../../core/finale';
 import { createRng } from '../../core/rng';
 import type { GameSettings } from '../../core/types';
 import { GameFooter } from '../../ui/GameFooter';
 import { useLog } from '../../ui/useLog';
 import { botBet, botHits } from './ai';
-import { bustChance, hit, initialState, MAX_BET, placeBet, ranking, ROUNDS, startRound, stay, total, type State } from './rules';
+import { bustChance, hit, initialState, MAX_BET, placeBet, ROUNDS, startRound, stay, total, type State } from './rules';
 
 type Props = { settings: GameSettings; onRestart: () => void };
 
@@ -108,9 +109,8 @@ export function HitStayView({ settings, onRestart }: Props) {
         </>
       )}
       {state.phase === 'fin' && (() => {
-        const top = ranking(state)[0];
-        const iWin = duo ? true : top.human;
-        return <div className={`banner ${iWin ? 'win' : 'lose'}`}>{duo ? `${top.name} gagne avec ${top.chips} jetons.` : top.human ? `Victoire ! ${top.chips} jetons.` : `Défaite : ${top.name} finit avec ${top.chips} jetons.`}</div>;
+        const f = chipsFinale(state.players, duo);
+        return <div className={`banner ${{ victoire: 'win', defaite: 'lose', egalite: '' }[f.result]}`}>{f.text}</div>;
       })()}
       <GameFooter game="hitstay" settings={settings} log={log} onRestart={onRestart} />
     </div>

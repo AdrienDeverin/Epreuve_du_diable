@@ -158,5 +158,3 @@ function resolve(s: State): State {
   const alive = players.filter((p) => !p.out).length;
   return { ...s, players, pot, phase: s.round >= ROUNDS || alive <= 1 ? 'fin' : 'fin-manche', last: { haut, bas, values } };
 }
-
-export const ranking = (s: State) => [...s.players].sort((a, b) => b.chips - a.chips);

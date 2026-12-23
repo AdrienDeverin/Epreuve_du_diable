@@ -53,7 +53,7 @@ Aussi en place :
 Wall Go, Pelouse, Équation Haut-Bas, Gradation. Modes et IA détaillés dans le README.
 Règles adaptées pour mobile (ex. Pelouse sur 14×14 à 2 joueurs, Enchère de temps avec 3 min et 9 manches, Hit Stay limite = 15 + d8).
 
-45 tests passent ; build OK ; chaque jeu essayé au format téléphone.
+50 tests passent ; build OK ; chaque jeu essayé au format téléphone.
 
 ## Points connus
 

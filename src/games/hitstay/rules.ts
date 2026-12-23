@@ -120,7 +120,3 @@ export function bustChance(s: State, i: number): number {
   if (s.deck.length === 0) return 1;
   return s.deck.filter((c) => c > room).length / s.deck.length;
 }
-
-export function ranking(s: State): Player[] {
-  return [...s.players].sort((a, b) => b.chips - a.chips);
-}
