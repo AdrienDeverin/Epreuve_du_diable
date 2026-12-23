@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
+import { chipsFinale } from '../../core/finale';
 import { createRng } from '../../core/rng';
 import type { GameSettings } from '../../core/types';
 import { GameFooter } from '../../ui/GameFooter';
 import { useLog } from '../../ui/useLog';
 import { botBet, botDeclare } from './ai';
-import { bet, declare, initialState, MAX_BET, parse, ranking, ROUNDS, startRound, type Declare, type Op, type Player, type State } from './rules';
+import { bet, declare, initialState, MAX_BET, parse, ROUNDS, startRound, type Declare, type Op, type Player, type State } from './rules';
 
 type Props = { settings: GameSettings; onRestart: () => void };
 const SHOW: Record<Op, string> = { '+': '+', '-': '−', '*': '×', '/': '÷' };
@@ -152,8 +153,8 @@ export function EquationView({ settings, onRestart }: Props) {
         </>
       )}
       {state.phase === 'fin' && (() => {
-        const top = ranking(state)[0];
-        return <div className={`banner ${duo || top.human ? 'win' : 'lose'}`}>{duo ? `${top.name} gagne avec ${top.chips} jetons.` : top.human ? `Victoire avec ${top.chips} jetons !` : `Défaite : ${top.name} finit avec ${top.chips} jetons.`}</div>;
+        const f = chipsFinale(state.players, duo);
+        return <div className={`banner ${{ victoire: 'win', defaite: 'lose', egalite: '' }[f.result]}`}>{f.text}</div>;
       })()}
       <GameFooter game="equation" settings={settings} log={log} onRestart={onRestart} />
     </div>

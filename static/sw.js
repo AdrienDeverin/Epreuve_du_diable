@@ -1,10 +1,22 @@
 // Service worker minimal : l'appli fonctionne hors ligne après la première visite.
 // - Pages : réseau d'abord (pour recevoir les mises à jour), cache si hors ligne.
 // - Autres fichiers : cache d'abord, puis mise à jour en arrière-plan.
-const CACHE = 'epreuves-v2';
+const CACHE = 'epreuves-v3';
+
+// La première visite charge le JS et le CSS avant que ce service worker soit actif : on les met
+// donc en cache dès l'installation. Leurs noms changent à chaque version, on les lit dans index.html.
+async function precache() {
+  const cache = await caches.open(CACHE);
+  const page = await fetch('./index.html', { cache: 'reload' });
+  if (!page.ok) throw new Error(`index.html : ${page.status}`);
+  const html = await page.clone().text();
+  const files = [...html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)].map((m) => m[1]);
+  await cache.addAll([...new Set(['./', ...files])]);
+  await cache.put('./index.html', page);
+}
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest'])));
+  event.waitUntil(precache());
   self.skipWaiting();
 });
 
@@ -35,7 +47,8 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(req).then((cached) => {
+    // ignoreVary : un en-tête « Vary: Origin » ferait rater le JS et le CSS mis en cache à l'installation
+    caches.match(req, { ignoreVary: true }).then((cached) => {
       const network = fetch(req)
         .then((res) => {
           if (res.ok) {
