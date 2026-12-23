@@ -63,6 +63,16 @@ Règles adaptées pour mobile (ex. Pelouse sur 14×14 à 2 joueurs, Enchère de 
 - La voix off est synthétique (MBROLA) : les voix neuronales n'étaient pas téléchargeables dans l'environnement de Claude.
 - Certaines règles sont des adaptations non vérifiées sur les épisodes (marquées « à caler » dans l'étude : Gradation, Hit Stay, Équation Haut-Bas).
 
+## Premier puzzle solo : carré magique 7×7
+
+Dossier `src/games/carre/` (saison 3, épreuve secrète). L'étude ne donne que la taille et la somme (175).
+
+- Vérifié sur des pages web, pas sur l'épisode : les diagonales comptent, et le 1 est imposé en haut au milieu.
+- Supposé, à caler : pas de limite de temps (chrono affiché seulement ; l'épreuve semble durer 1 h), nombre d'essais illimité,
+  totaux affichés en direct, victoire détectée automatiquement.
+- Ajouté pour l'appli : Facile (12 cases à trouver) et Normal (environ 20) partent d'une grille en partie remplie, à solution unique,
+  avec des indices. Diable reprend l'épreuve : seul le 1 est donné, sans indice, et tout carré magique juste est accepté.
+
 ## Idées préparées mais non appliquées
 
 - **APK Android** : prévu via Capacitor 7 (`appId` `fr.adriendeverin.epreuves`), construit par un workflow GitHub Actions (`npx cap add android`, `./gradlew assembleDebug`, Java 21),
@@ -71,8 +81,8 @@ Règles adaptées pour mobile (ex. Pelouse sur 14×14 à 2 joueurs, Enchère de 
 
 ## Suite prévue
 
-1. Puzzles solo (balance, carré magique 7×7, tour du cavalier) et mode campagne « 7 jours » (pièces, prison).
-2. Vidéos des règles pour les 8 nouveaux jeux (seuls les 4 premiers en ont ; les autres affichent le texte).
+1. Autres puzzles solo (balance, tour du cavalier) et mode campagne « 7 jours » (pièces, prison).
+2. Vidéos des règles pour les 9 nouveaux jeux (seuls les 4 premiers en ont ; les autres affichent le texte).
 3. Duo en ligne et classements.
 
 Décision : écarter tout jeu fondé sur la langue (coréenne dans l'émission). « Mot caché » a été abandonné pour cette raison.

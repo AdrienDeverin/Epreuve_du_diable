@@ -14,6 +14,7 @@ import { WallGoView } from './wallgo/View';
 import { PelouseView } from './pelouse/View';
 import { EquationView } from './equation/View';
 import { GradationView } from './gradation/View';
+import { CarreView } from './carre/View';
 
 export type GameEntry = GameInfo & { View: ComponentType<{ settings: GameSettings; onRestart: () => void }> };
 
@@ -178,5 +179,19 @@ export const GAMES: GameEntry[] = [
       '7 manches par partie, le premier joueur alterne. Match en 2 parties gagnantes.',
     ],
     View: GradationView,
+  },
+  {
+    id: 'carre',
+    name: 'Carré magique',
+    origin: 'Saison 3 · épreuve secrète',
+    pitch: 'Place les nombres de 1 à 49 : toutes les lignes doivent faire 175.',
+    modes: [{ id: 'solo', label: 'Solo', ai: true }],
+    rules: [
+      'Grille de 7×7. Place les nombres de 1 à 49, une seule fois chacun : chaque ligne, chaque colonne et les deux grandes diagonales doivent faire 175.',
+      'Touche une case puis un nombre, ou l’inverse. Un nombre déjà posé échange sa place avec celui de la case choisie. Les totaux s’affichent au bord de la grille : vert à 175, rouge si c’est faux.',
+      'Facile et Normal : une partie des nombres est donnée, la solution est unique et se trouve par déduction. Un indice révèle la case choisie.',
+      'Diable : seul le 1 est donné, en haut au milieu, et il n’y a pas d’indice. Tout carré magique juste est accepté.',
+    ],
+    View: CarreView,
   },
 ];

@@ -128,3 +128,22 @@ ul.rules { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 
 .hold-zone { flex: 1; min-height: 200px; border-radius: var(--radius); border: 2px dashed var(--line); background: var(--panel); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; user-select: none; -webkit-user-select: none; touch-action: none; }
 .hold-zone.on { border-style: solid; border-color: var(--red); background: #3a141c; }
 .hold-zone.done { opacity: .55; }
+
+/* Carré magique */
+.magic { display: grid; grid-template-columns: repeat(7, 1fr) 1.05fr; gap: 3px; }
+.magic button { aspect-ratio: 1; padding: 0; border-radius: 7px; background: var(--panel-2); border: 1px solid var(--line); font-weight: 700; font-size: 1.05rem; }
+.magic button.given { background: var(--panel); color: var(--muted); }
+.magic button.sel { border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow); }
+.magic button.same { background: var(--red); color: white; }
+.magic button:disabled { cursor: default; }
+.magic-sum { display: grid; place-items: center; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.magic-sum.juste { color: #6fd6a0; }
+.magic-sum.faux { color: var(--red-soft); }
+.magic-diag { display: flex; justify-content: center; gap: 18px; margin: 6px 0 10px; }
+.magic-pad { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.magic-pad button { height: 38px; padding: 0; border-radius: 7px; background: var(--panel-2); border: 1px solid var(--line); font-weight: 700; font-size: .95rem; }
+.magic-pad button.used { background: transparent; color: #7d6672; }
+.magic-pad button.sel { background: var(--red); border-color: var(--red); color: white; }
+.magic-pad button:disabled { opacity: .35; cursor: default; }
+.magic-tools { display: flex; gap: 8px; margin-top: 10px; }
+.magic-tools .btn { flex: 1; padding: 10px 6px; font-size: .9rem; }
