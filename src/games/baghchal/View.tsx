@@ -105,7 +105,7 @@ export function BaghChalView({ settings, onRestart }: Props) {
           })}
         </svg>
       </div>
-      <GameFooter game="baghchal" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="baghchal" settings={settings} log={log} onRestart={onRestart} result={result && (result.winner === null ? 'egalite' : won ? 'victoire' : 'defaite')} />
     </div>
   );
 }

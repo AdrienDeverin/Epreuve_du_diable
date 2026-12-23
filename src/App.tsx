@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CampaignCard, CampaignView } from './campagne/View';
 import { appVersion } from './core/report';
 import { newSeed } from './core/rng';
 import { DIFFICULTIES, type Difficulty, type GameSettings, type Mode } from './core/types';
@@ -8,6 +9,7 @@ import { RulesOverlay, RulesPanel } from './ui/RulesPanel';
 
 type Screen =
   | { name: 'home' }
+  | { name: 'campaign' }
   | { name: 'setup'; game: GameEntry }
   | { name: 'play'; game: GameEntry; settings: GameSettings };
 
@@ -97,6 +99,7 @@ export default function App() {
         <div className="brand">ÉPREU<span>V</span>ES</div>
         <p className="subtitle">Jeux de stratégie et de logique, en solo ou à deux.</p>
         <InstallCard />
+        <CampaignCard onOpen={() => setScreen({ name: 'campaign' })} />
         {GAMES.map((g) => (
           <button key={g.id} className="card game-card" onClick={() => setScreen({ name: 'setup', game: g })}>
             <div className="origin">{g.origin}</div>
@@ -108,6 +111,8 @@ export default function App() {
       </div>
     );
   }
+
+  if (screen.name === 'campaign') return <CampaignView onExit={() => setScreen({ name: 'home' })} />;
 
   const { game } = screen;
   const back = () => setScreen(screen.name === 'play' ? { name: 'setup', game } : { name: 'home' });

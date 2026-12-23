@@ -24,6 +24,11 @@ C'est une application web installable (PWA) : elle s'installe sur Android depuis
 
 Chaque IA a 3 niveaux : Facile, Normal, Diable.
 
+## Campagne « 7 jours »
+
+Huit candidats, une épreuve par jour, des pièces à gagner et, chaque soir, un duel de survie en prison pour les deux moins riches.
+La progression est enregistrée sur l'appareil. Règles détaillées dans `docs/RECAP_CONVERSATION.md`.
+
 ## Lancer en local
 
 Prérequis : Node.js 22 ou plus.
@@ -61,6 +66,7 @@ Le rapport contient le numéro de partie (seed) et la liste des coups : on peut 
 src/
   core/        hasard reproductible (rng), types communs, rapport de partie
   ai/          minimax générique, réutilisable par tous les jeux de plateau
+  campagne/    campagne « 7 jours » (règles, sauvegarde, écran)
   ui/          éléments d'interface partagés (bas de page, journal)
   games/
     <jeu>/
@@ -77,8 +83,9 @@ Règle d'or : `rules.ts` ne dépend jamais de l'interface. Les règles se testen
 ### Ajouter un jeu
 
 1. Créer `src/games/<jeu>/` avec `rules.ts`, `ai.ts`, `rules.test.ts`, `View.tsx`.
-2. L'ajouter dans `src/games/registry.ts`.
-3. `npm test` puis `npm run build` avant de pousser.
+2. Dans `View.tsx`, passer à `GameFooter` le résultat du joueur (`result`, null tant que la partie n'est pas finie) : la campagne s'en sert.
+3. L'ajouter dans `src/games/registry.ts`.
+4. `npm test` puis `npm run build` avant de pousser.
 
 ## Suite possible
 

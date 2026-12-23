@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { resultFromWinner } from '../../core/result';
 import { createRng } from '../../core/rng';
 import type { GameSettings } from '../../core/types';
 import { GameFooter } from '../../ui/GameFooter';
@@ -97,7 +98,7 @@ export function GomokuView({ settings, onRestart }: Props) {
         )
       )}
       <p className="muted small">Toutes les pierres sont grises : retiens les tiennes. Une annonce fausse fait perdre immédiatement. Couleurs dévoilées en fin de partie (blanc : {name(1)}, rouge : {name(2)}).</p>
-      <GameFooter game="gomoku" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="gomoku" settings={settings} log={log} onRestart={onRestart} result={r && resultFromWinner(r.winner)} />
     </div>
   );
 }

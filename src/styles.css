@@ -101,6 +101,21 @@ ul.rules { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 
 .hand { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; min-height: 14px; }
 .hand i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 
+/* Campagne « 7 jours » */
+.campaign-card { border-color: var(--red); }
+.campaign-label { color: var(--red-soft); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.day-track { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 4px; }
+.day-track span { text-align: center; padding: 6px 0; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); font-weight: 700; font-size: .9rem; }
+.day-track .done { background: #173d2a; color: #9be6bd; }
+.day-track .lost { background: #4a1820; color: #ffb3bc; }
+.day-track .now { border-color: var(--red-soft); color: var(--text); }
+.standings { list-style: none; margin: 8px 0 0; padding: 0; }
+.standings li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); }
+.standings li:first-child { border-top: 0; }
+.standings .name { flex: 1; }
+.standings .me .name { font-weight: 800; }
+.standings .out { opacity: .5; }
+
 /* Plus petit nombre unique */
 .players { display: grid; gap: 8px; }
 .player { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }

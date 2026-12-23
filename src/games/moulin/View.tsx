@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { resultFromWinner } from '../../core/result';
 import { createRng } from '../../core/rng';
 import type { GameSettings } from '../../core/types';
 import { GameFooter } from '../../ui/GameFooter';
@@ -126,7 +127,7 @@ export function MoulinView({ settings, onRestart }: Props) {
       </div>
       {pending && <button className="btn block" onClick={() => setPending(null)}>Annuler ce coup</button>}
 
-      <GameFooter game="moulin" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="moulin" settings={settings} log={log} onRestart={onRestart} result={result && resultFromWinner(result.winner)} />
     </div>
   );
 }

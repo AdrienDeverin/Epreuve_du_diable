@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { resultFromWinner } from '../../core/result';
 import { createRng } from '../../core/rng';
 import type { GameSettings } from '../../core/types';
 import { GameFooter } from '../../ui/GameFooter';
@@ -145,7 +146,7 @@ export function PelouseView({ settings, onRestart }: Props) {
         </div>
       )}
       <p className="muted small">Cases ⇄ : coupon d'échange (choisir une pièce plus loin dans la file). Cases ▣ : coupon pierre (bloquer une case). Couvre-les pour les gagner.</p>
-      <GameFooter game="pelouse" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="pelouse" settings={settings} log={log} onRestart={onRestart} result={res && resultFromWinner(res.winner)} />
     </div>
   );
 }

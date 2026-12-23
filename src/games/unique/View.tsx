@@ -83,7 +83,7 @@ export function UniqueView({ settings, onRestart }: Props) {
         Le plus petit nombre posé par une seule personne gagne la manche. Une carte jouée revient quand tu as utilisé les 8.
         Après {ROUNDS} manches, le joueur avec le moins de victoires est éliminé.
       </p>
-      <GameFooter game="unique" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="unique" settings={settings} log={log} onRestart={onRestart} result={over ? (meOut ? 'defaite' : 'victoire') : null} />
     </div>
   );
 }

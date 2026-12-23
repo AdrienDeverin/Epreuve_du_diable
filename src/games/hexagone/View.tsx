@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { resultFromScores } from '../../core/result';
 import { createRng } from '../../core/rng';
 import type { GameSettings } from '../../core/types';
 import { GameFooter } from '../../ui/GameFooter';
@@ -177,7 +178,7 @@ export function HexagoneView({ settings, onRestart }: Props) {
       )}
       {phase === 'reveal' && <button className="btn primary block" onClick={next}>{round + 1 >= ROUNDS ? 'Voir le résultat' : 'Manche suivante'}</button>}
 
-      <GameFooter game="hexagone" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="hexagone" settings={settings} log={log} onRestart={onRestart} result={phase === 'end' ? resultFromScores(me, [aiScore]) : null} />
     </div>
   );
 }

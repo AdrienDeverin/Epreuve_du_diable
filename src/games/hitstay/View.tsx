@@ -3,6 +3,7 @@ import { createRng } from '../../core/rng';
 import type { GameSettings } from '../../core/types';
 import { GameFooter } from '../../ui/GameFooter';
 import { useLog } from '../../ui/useLog';
+import { resultFromScores } from '../../core/result';
 import { botBet, botHits } from './ai';
 import { bustChance, hit, initialState, MAX_BET, placeBet, ranking, ROUNDS, startRound, stay, total, type State } from './rules';
 
@@ -112,7 +113,7 @@ export function HitStayView({ settings, onRestart }: Props) {
         const iWin = duo ? true : top.human;
         return <div className={`banner ${iWin ? 'win' : 'lose'}`}>{duo ? `${top.name} gagne avec ${top.chips} jetons.` : top.human ? `Victoire ! ${top.chips} jetons.` : `Défaite : ${top.name} finit avec ${top.chips} jetons.`}</div>;
       })()}
-      <GameFooter game="hitstay" settings={settings} log={log} onRestart={onRestart} />
+      <GameFooter game="hitstay" settings={settings} log={log} onRestart={onRestart} result={state.phase === 'fin' ? resultFromScores(state.players[0].chips, state.players.slice(1).map((p) => p.chips)) : null} />
     </div>
   );
 }
