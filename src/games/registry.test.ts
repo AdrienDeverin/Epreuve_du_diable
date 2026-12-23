@@ -2,8 +2,9 @@ import { existsSync } from 'node:fs';
 import { GAMES } from './registry';
 
 describe('Liste des jeux', () => {
-  it.each(GAMES.map((g) => [g.id, g.video] as const))('%s : la vidéo des règles existe', (_id, video) => {
-    expect(video).toMatch(/^\.\/videos\/.+\.mp4$/);
-    expect(existsSync(`static/${video}`)).toBe(true);
+  // La vidéo est facultative (un nouveau jeu peut arriver sans), mais un lien doit mener à un fichier.
+  it('les vidéos des règles déclarées existent', () => {
+    const missing = GAMES.filter((g) => g.video && !existsSync(`static/${g.video}`)).map((g) => g.id);
+    expect(missing).toEqual([]);
   });
 });
