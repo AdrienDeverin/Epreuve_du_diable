@@ -1,5 +1,11 @@
-import numpy as np, wave, subprocess, os, importlib.util, inspect, re
-spec=importlib.util.spec_from_file_location('r','render.py'); r=importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
+"""Fabrique les vidéos des règles dans clips/ : images, musique et voix off.
+
+Tout refaire : python3 make_clips.py
+Quelques jeux : python3 make_clips.py pelouse wallgo
+Vérifier seulement que chaque phrase tient avant la suivante : python3 make_clips.py --minutage [jeux]
+"""
+import numpy as np, wave, subprocess, os, sys, inspect, re
+import render as r, scenes_suite
 r.SHOW_DOTS=False
 SR=44100
 
@@ -43,7 +49,8 @@ def music(D, seed):
     out*=fade; out/=max(1e-9,np.abs(out).max()); out*=0.9
     return out
 
-SAY=[('−1','moins un'),('+1','plus un'),('« 1 »','un'),('1 à 8','un à huit'),("l'équation","l'équation"),(' : ',', '),('…',''),('!','.')]
+SAY=[('−1','moins un'),('+1','plus un'),('15 + le dé','quinze, plus le dé'),('« Hit »','hitte'),('« Stay »','sté'),('Gomoku','gomokou'),
+     ('4e ','quatrième '),('« 1 »','un'),('1 à 8','un à huit'),("l'équation","l'équation"),('« ',''),(' »',''),('’',"'"),(' : ',', '),('…',''),('!','.')]
 def say_text(s):
     for a,b in SAY: s=s.replace(a,b)
     return s
@@ -51,16 +58,37 @@ def say_text(s):
 def steps_of(fn):
     m=re.search(r'caption\(c,t,\[(.*?)\],a\)',inspect.getsource(fn),re.S); return eval('['+m.group(1)+']')
 
+def voice(name,k,txt):
+    """Écrit la phrase k de la voix off ; renvoie le fichier et sa durée en secondes."""
+    p=f'clips/{name}_vo{k}.wav'
+    subprocess.run(['espeak-ng','-v','mb-fr1','-s','158','-p','42','-w',p,say_text(txt)],check=True,capture_output=True)
+    with wave.open(p) as w: return p,w.getnframes()/w.getframerate()
+
+def delay(s,k): return s+(0.5 if k==0 else 0.15)
+
+def check_timing(name,st,D):
+    """Une phrase ne doit pas déborder sur la suivante (ni sur la fin de la vidéo)."""
+    ok=True
+    for k,(s,txt) in enumerate(st):
+        end=delay(s,k)+voice(name,k,txt)[1]; limit=st[k+1][0]+0.15 if k+1<len(st) else D-0.3
+        if end>limit: ok=False; print(f'ATTENTION {name} : « {txt} » finit à {end:.1f} s, limite {limit:.1f} s')
+    return ok
+
 os.makedirs('clips',exist_ok=True)
-for i,(name,fn,D) in enumerate(r.SCENES):
-    if name in ('intro','outro'): continue
+args=sys.argv[1:]; only_check='--minutage' in args; wanted=[x for x in args if x!='--minutage']
+ALL=r.SCENES+scenes_suite.SCENES
+unknown=set(wanted)-{n for n,*_ in ALL}
+if unknown: sys.exit('jeu inconnu : '+', '.join(sorted(unknown)))
+for i,(name,fn,D) in enumerate(ALL):
+    if name in ('intro','outro') or (wanted and name not in wanted): continue
+    ok=check_timing(name,steps_of(fn),D)
+    if only_check: print('minutage',name,'ok' if ok else 'à revoir'); continue
     silent=f'clips/{name}_silent.mp4'; r.render_scene(name,fn,D,silent)
     write_wav(f'clips/{name}_music.wav',music(D,i))
     st=steps_of(fn); inputs=['-i',silent,'-i',f'clips/{name}_music.wav']; parts=[]; labels=[]
     for k,(s,txt) in enumerate(st):
-        p=f'clips/{name}_vo{k}.wav'
-        subprocess.run(['espeak-ng','-v','mb-fr1','-s','158','-p','42','-w',p,say_text(txt)],check=True,capture_output=True)
-        inputs+=['-i',p]; ms=int((s+(0.5 if k==0 else 0.15))*1000)
+        p,_=voice(name,k,txt)
+        inputs+=['-i',p]; ms=int(delay(s,k)*1000)
         parts.append(f'[{k+2}:a]aresample=44100,adelay={ms}|{ms},apad[v{k}]'); labels.append(f'[v{k}]')
     fc=';'.join(parts)+f';{"".join(labels)}amix=inputs={len(labels)}:normalize=0,volume=1.5,asplit=2[vo][sc];'
     fc+='[1:a]volume=0.33[mu];[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck];'

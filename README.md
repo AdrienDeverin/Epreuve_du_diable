@@ -83,7 +83,6 @@ Règle d'or : `rules.ts` ne dépend jamais de l'interface. Les règles se testen
 ## Suite possible
 
 - Puzzles solo (balance, carré magique 7×7, tour du cavalier) et mode campagne « 7 jours » (pièces, prison).
-- Vidéos des règles pour les 8 derniers jeux (scripts dans `tools/video/`).
 - Duo en ligne et classements.
 
 Les jeux qui reposent sur la langue (coréenne dans l'émission), comme « Mot caché », sont volontairement écartés.

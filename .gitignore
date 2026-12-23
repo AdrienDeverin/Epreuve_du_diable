@@ -5,3 +5,7 @@ public/
 *.log
 .DS_Store
 *.tsbuildinfo
+
+# Fichiers de travail des vidéos
+tools/video/clips/
+__pycache__/
