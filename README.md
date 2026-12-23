@@ -5,7 +5,7 @@ Les jeux sont inspirés de ceux d'une émission de jeux de réflexion ; le nom, 
 
 C'est une application web installable (PWA) : elle s'installe sur Android depuis Chrome et fonctionne hors ligne.
 
-## Jeux disponibles (12)
+## Jeux disponibles (13)
 
 | Jeu | Modes | IA |
 | --- | --- | --- |
@@ -21,6 +21,7 @@ C'est une application web installable (PWA) : elle s'installe sur Android depuis
 | Pelouse | Contre l'IA, duo | Évalue tous les placements (carré, remplissage, gêne) |
 | Équation Haut-Bas | Contre 2 bots, duo + 1 bot | Teste toutes les équations, mise selon la distance à 1 ou 20 |
 | Gradation | Contre l'IA, duo (passe le téléphone) | Probabilités d'après la teinte du cube adverse |
+| Carré magique 7×7 | Puzzle solo | Pas d'adversaire : un solveur fabrique des grilles à solution unique |
 
 Chaque IA a 3 niveaux : Facile, Normal, Diable.
 
@@ -82,8 +83,8 @@ Règle d'or : `rules.ts` ne dépend jamais de l'interface. Les règles se testen
 
 ## Suite possible
 
-- Puzzles solo (balance, carré magique 7×7, tour du cavalier) et mode campagne « 7 jours » (pièces, prison).
-- Vidéos des règles pour les 8 derniers jeux (scripts dans `tools/video/`).
+- Autres puzzles solo (balance, tour du cavalier) et mode campagne « 7 jours » (pièces, prison).
+- Vidéos des règles pour les 9 derniers jeux (scripts dans `tools/video/`).
 - Duo en ligne et classements.
 
 Les jeux qui reposent sur la langue (coréenne dans l'émission), comme « Mot caché », sont volontairement écartés.
